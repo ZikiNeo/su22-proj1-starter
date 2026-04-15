@@ -8,6 +8,8 @@ CUSTOM_TESTS_DEPS = snake_utils.o custom_tests.o asserts.o
 SHORTER_TESTS = 01-simple 02-direction 03-tail 04-food 05-wall 06-small 07-large 08-multisnake 09-everything 10-filled 11-manyclose 12-corner 13-sus 14-orochi 15-hydra
 LONGER_TESTS = 16-huge 17-wide 18-tall 19-101-127 20-long-line 21-bigL
 
+include tracer.mk
+
 COLOR_GREEN =
 COLOR_RESET =
 ifeq (,${NO_COLOR})
@@ -68,6 +70,7 @@ debug-unit-tests: unit-tests check-hashes
 
 .PHONY: run-unit-tests
 run-unit-tests: unit-tests check-hashes
+	@$(call git_commit,run-unit-tests)
 	./unit-tests
 
 .PHONY: debug-custom-tests
@@ -76,10 +79,12 @@ debug-custom-tests: custom-tests
 
 .PHONY: run-custom-tests
 run-custom-tests: custom-tests
+	@$(call git_commit,run-custom-tests)
 	./custom-tests
 
 .PHONY: valgrind-test-free-state
 valgrind-test-free-state: unit-tests
+	@$(call git_commit,valgrind-test-free-state)
 	valgrind --leak-check=full --track-origins=yes ./unit-tests -m
 
 .PHONY: run-integration-tests
@@ -87,6 +92,7 @@ run-integration-tests: $(SHORTER_TESTS) $(LONGER_TESTS) run-nonexistent-input-fi
 
 .PHONY: run-nonexistent-input-file-test
 run-nonexistent-input-file-test: snake
+	@$(call git_commit,run-nonexistent-input-file-test)
 	@# Test that passing in a nonexistent input filename returns -1
 	@$(eval RETURN_CODE = $(shell ./snake -i "tests/22-nonexistent-in.snk" -o "tests/22-nonexistent-out.snk"; echo $$?))
 	@if [ $(RETURN_CODE) -eq 255 ]; then \
@@ -97,6 +103,7 @@ run-nonexistent-input-file-test: snake
 
 .PHONY: $(SHORTER_TESTS)
 $(SHORTER_TESTS): snake check-hashes
+	@$(call git_commit,test-$(@F))
 	@sed 's/\r$$//g' "tests/$(@F)-in.snk" > "tests/.$(@F)-in.snk.tmp"
 	@mv "tests/.$(@F)-in.snk.tmp" "tests/$(@F)-in.snk"
 	@sed 's/\r$$//g' "tests/$(@F)-ref.snk" > "tests/.$(@F)-ref.snk.tmp"
@@ -108,6 +115,7 @@ $(SHORTER_TESTS): snake check-hashes
 
 .PHONY: $(LONGER_TESTS)
 $(LONGER_TESTS): snake check-hashes
+	@$(call git_commit,test-$(@F))
 	@sed 's/\r$$//g' "tests/$(@F)-in.snk" > "tests/.$(@F)-in.snk.tmp"
 	@mv "tests/.$(@F)-in.snk.tmp" "tests/$(@F)-in.snk"
 	@sed 's/\r$$//g' "tests/$(@F)-ref.snk" > "tests/.$(@F)-ref.snk.tmp"
