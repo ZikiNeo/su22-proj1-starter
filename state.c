@@ -45,7 +45,7 @@ game_state_t* create_default_state() {
       return NULL;
     }
 
-    for (int j = 0; j < BOARD_COLS - 1; j++) {
+    for (int j = 0; j <= BOARD_COLS - 1; j++) {
       if ( i == 0 || i == (BOARD_ROWS - 1) || j == 0 || j == (BOARD_COLS - 1)) {
         board[i][j] = '#';
       } else {
