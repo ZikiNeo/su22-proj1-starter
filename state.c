@@ -5,6 +5,12 @@
 #include "snake_utils.h"
 #include "state.h"
 
+
+#define BOARD_ROWS 18
+#define BOARD_COLS 20
+#define BOARD_BUF_SIZE (BOARD_COLS + 1)
+
+
 /* Helper function definitions */
 static void set_board_at(game_state_t* state, unsigned int x, unsigned int y, char ch);
 static bool is_tail(char c);
@@ -23,7 +29,64 @@ static void update_head(game_state_t* state, unsigned int snum);
 /* Task 1 */
 game_state_t* create_default_state() {
   // TODO: Implement this function.
-  return NULL;
+  char **board = malloc(sizeof(char *) * BOARD_ROWS);
+  
+  if (!board)
+    return NULL;
+
+  for (int i = 0; i < BOARD_ROWS; i++) {
+    board[i] = malloc(BOARD_BUF_SIZE);
+    if (!board[i]) {
+      for (int j = 0; j < i; j++) {
+        free(board[j]);
+      }
+      free(board);
+      return NULL;
+    }
+
+    for (int j = 0; j < BOARD_COLS - 1; j++) {
+      if ( i == 0 || i == (BOARD_ROWS - 1) || j == 0 || j == (BOARD_COLS - 1)) {
+        board[i][j] = '#';
+      } else {
+        board[i][j] = ' ';
+      }
+    }
+  }
+
+  board[2][2] = 'd';
+  board[2][3] = '>';
+  board[2][4] = 'D';
+  board[2][9] = '*';
+
+  game_state_t *state = malloc(sizeof(game_state_t));
+  if (!state)
+  {
+    for (int i = 0; i < BOARD_ROWS; i++)
+      free(board[i]);
+    return NULL;
+  }
+
+  state->num_rows = BOARD_ROWS;
+  state->num_snakes = 1;
+  state->board = board;
+
+  state->snakes = malloc(sizeof(snake_t) * state->num_snakes);
+
+  if(!state->snakes) {
+    free(state);
+    for (int i = 0; i < BOARD_ROWS; i++) 
+      free(board[i]);
+
+      return NULL;
+  }
+
+  snake_t *snake = &state->snakes[0];
+  snake->live = true;
+  snake->head_x = 4;
+  snake->head_y = 2;
+  snake->tail_x = 2;
+  snake->tail_y = 2;
+  return state;
 }
 
 
