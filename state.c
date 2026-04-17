@@ -94,7 +94,17 @@ game_state_t* create_default_state() {
 /* Task 2 */
 void free_state(game_state_t* state) {
   // TODO: Implement this function.
-  return;
+  if (state == NULL)
+    return;
+
+  if (state->board != NULL) {
+    for (int i = 0; i < state->num_rows; i++) {
+      free(state->board[i]);
+    }
+  }
+  free(state->board);
+  free(state->snakes);
+  free(state);
 }
 
 /* Task 3 */
