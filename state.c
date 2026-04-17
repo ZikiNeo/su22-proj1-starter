@@ -341,7 +341,7 @@ static void update_tail(game_state_t* state, unsigned int snum) {
       new_tail_x = tail_x - 1;
       break;
     case 'd':
-      new_tail_x = tail_x - 1;
+      new_tail_x = tail_x + 1;
       break;
     default:
       break;
