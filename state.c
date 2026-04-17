@@ -305,8 +305,6 @@ static void update_head(game_state_t* state, unsigned int snum) {
 
   snake->head_x = new_x;
   snake->head_y = new_y;
-  
-  return state;
 
 }
 
@@ -323,8 +321,40 @@ static void update_head(game_state_t* state, unsigned int snum) {
 */
 static void update_tail(game_state_t* state, unsigned int snum) {
   // TODO: Implement this function.
+  snake_t * snake = &state->snakes[snum];
+  char tail_position_char = get_board_at(state, snake->tail_x, snake->tail_y);
+  unsigned int tail_x = snake->tail_x;
+  unsigned int tail_y = snake->tail_y;
 
-  return;
+  set_board_at(state, tail_x, tail_y , ' ');
+
+  unsigned int new_tail_x = tail_x;
+  unsigned int new_tail_y = tail_y;
+
+  switch (tail_position_char) {
+    case 'w':
+      new_tail_y = tail_y - 1;
+      break;
+    case 's':
+      break;
+    case 'a':
+      new_tail_x = tail_x - 1;
+      break;
+    case 'd':
+      new_tail_x = tail_x - 1;
+      break;
+    default:
+      break;
+  }
+
+  char new_body_position_char = get_board_at(state, new_tail_x, new_tail_y);
+
+  char new_tail_char = body_to_tail(new_body_position_char);
+  set_board_at(state, new_tail_x, new_tail_y, new_tail_char);
+
+  snake->tail_x = new_tail_x;
+  snake->tail_y = new_tail_y;
+
 }
 
 
