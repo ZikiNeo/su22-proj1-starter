@@ -361,7 +361,30 @@ static void update_tail(game_state_t* state, unsigned int snum) {
 /* Task 4.5 */
 void update_state(game_state_t* state, int (*add_food)(game_state_t* state)) {
   // TODO: Implement this function.
-  return;
+  for (unsigned int snum = 0; snum < state->num_snakes; snum++) {
+    snake_t *snake = &state->snakes[snum];
+    if (!snake->live) continue;
+
+    char next_char = next_square(state, snum);
+
+    if (next_char == '#') {
+      snake->live = false;
+      set_board_at(state, snake->head_x, snake->head_y, 'x');
+      continue;
+    }
+
+    if (next_char == '*') {
+      update_head(state, snum);
+      add_food(state);
+    } else if (is_snake(next_char)) {
+      snake->live = false;
+      set_board_at(state, snake->head_x, snake->head_y, 'x');
+    } else {
+      update_head(state, snum);
+      update_tail(state, snum);
+    }
+  }
+  
 }
 
 
