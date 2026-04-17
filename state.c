@@ -38,8 +38,9 @@ game_state_t* create_default_state() {
     board[i] = malloc(BOARD_BUF_SIZE);
     if (!board[i]) {
       for (int j = 0; j < i; j++) {
-        free(board[j]);
+          free(board[j]);
       }
+  
       free(board);
       return NULL;
     }
@@ -74,9 +75,9 @@ game_state_t* create_default_state() {
 
   if(!state->snakes) {
     free(state);
-    for (unsigned int i = 0; i < BOARD_ROWS; i++) 
-      free(board[i]);
-
+    for (int i = 0; i < BOARD_ROWS; i++) {
+        free(board[i]);
+    }
       return NULL;
   }
 
