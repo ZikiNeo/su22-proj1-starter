@@ -74,7 +74,7 @@ game_state_t* create_default_state() {
 
   if(!state->snakes) {
     free(state);
-    for (int i = 0; i < BOARD_ROWS; i++) 
+    for (unsigned int i = 0; i < BOARD_ROWS; i++) 
       free(board[i]);
 
       return NULL;
