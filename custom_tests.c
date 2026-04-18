@@ -326,7 +326,7 @@ bool test_body_to_tail() {
 
   char testcase_5 = '?';
   char output_5 = body_to_tail(testcase_5);
-  if (!assert_false("output_5", '?' == output_5))
+  if (!assert_true("output_5", '?' == output_5))
   {
     return false;
   }
