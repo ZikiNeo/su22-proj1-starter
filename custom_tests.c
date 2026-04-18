@@ -257,28 +257,28 @@ bool test_is_snake() {
   }
 
     char testcase_9 = '^';
-  bool output_9 = is_head(testcase_9);
+  bool output_9 = is_snake(testcase_9);
   if (!assert_true("output_9", output_9))
   {
     return false;
   }
 
   char testcase_10 = '<';
-  bool output_10 = is_head(testcase_10);
+  bool output_10 = is_snake(testcase_10);
   if (!assert_true("output_6", output_10))
   {
     return false;
   }
 
   char testcase_11 = '>';
-  bool output_11 = is_head(testcase_11);
+  bool output_11 = is_snake(testcase_11);
   if (!assert_true("output_11", output_11))
   {
     return false;
   }
 
   char testcase_12 = 'v';
-  bool output_12 = is_head(testcase_12);
+  bool output_12 = is_snake(testcase_12);
   if (!assert_true("output_12", output_12))
   {
     return false;
