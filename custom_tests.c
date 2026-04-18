@@ -145,7 +145,7 @@ bool test_is_tail() {
   {
     return false;
   }
-  return false;
+  return true;
 }
 
 bool test_is_head() {
