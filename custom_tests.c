@@ -392,7 +392,7 @@ bool test_get_next_x() {
   }
 
   char testcase_2 = 'd';
-  int  test_output_2 = 0;
+   unsigned int  test_output_2 = 0;
   test_output_2 = get_next_x( test_output_2, testcase_2);
   if (!assert_true("test_output_2", test_output_2 == 1))
   {
@@ -401,7 +401,7 @@ bool test_get_next_x() {
 
 
   char testcase_3 = 'D';
-  int  test_output_3 = 0;
+  unsigned int  test_output_3 = 0;
   test_output_3 = get_next_x(test_output_3, testcase_3);
   if (!assert_true("test_output_3", test_output_3 == 1))
   {
@@ -409,7 +409,7 @@ bool test_get_next_x() {
   }
 
   char testcase_4 = '<';
-  int  test_output_4 = 0;
+  unsigned int  test_output_4 = 0;
   test_output_4 = get_next_x(test_output_4, testcase_4);
   if (!assert_true("test_output_4", test_output_4 == -1))
   {
@@ -417,14 +417,14 @@ bool test_get_next_x() {
   }
 
   char testcase_5 = 'a';
-  int  test_output_5 = 0;
+  unsigned int  test_output_5 = 0;
   test_output_5 = get_next_x(test_output_5, testcase_5);
   if (!assert_true("test_output_5", test_output_5 == -1))
   {
     return false;
   }
   char testcase_6 = 'A';
-  int  test_output_6 = 0;
+  unsigned int  test_output_6 = 0;
   test_output_6 = get_next_x(test_output_6, testcase_6);
   if (!assert_true("test_output_6", test_output_6 == -1))
   {
