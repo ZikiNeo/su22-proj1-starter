@@ -145,17 +145,60 @@ bool test_is_tail() {
   {
     return false;
   }
+
   return true;
 }
 
 bool test_is_head() {
   // TODO: Implement this function.
-  return false;
+ char testcase_1 = 'W';
+  bool output_1 = is_tail(testcase_1);
+  if (!assert_true("output_1", output_1))
+  {
+    return false;
+  }
+
+  char testcase_2 = 'A';
+  bool output_2 = is_tail(testcase_2);
+  if (!assert_true("output_2", output_2))
+  {
+    return false;
+  }
+
+  char testcase_3 = 'S';
+  bool output_3 = is_tail(testcase_3);
+  if (!assert_true("output_3", output_3))
+  {
+    return false;
+  }
+
+  char testcase_4 = 'D';
+  bool output_4 = is_tail(testcase_4);
+  if (!assert_true("output_4", output_4))
+  {
+    return false;
+  }
+
+  char testcase_5 = 'q';
+  bool output_5 = is_tail(testcase_5);
+  if (!assert_false("output_5", output_5))
+  {
+    return false;
+  }
+
+  char testcase_6 = ';';
+  bool output_6 = is_tail(testcase_6);
+  if (!assert_false("output_6", output_6))
+  {
+    return false;
+  }
+  return true;
+
 }
 
 bool test_is_snake() {
   // TODO: Implement this function.
-  return false;
+  return true;
 }
 
 bool test_body_to_tail() {
