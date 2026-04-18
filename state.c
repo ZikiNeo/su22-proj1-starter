@@ -391,7 +391,47 @@ void update_state(game_state_t* state, int (*add_food)(game_state_t* state)) {
 /* Task 5 */
 game_state_t* load_board(char* filename) {
   // TODO: Implement this function.
-  return NULL;
+  FILE *f = fopen(filename, "r");
+  if (!f) 
+    return NULL;
+
+  char **lines = NULL;
+
+  unsigned int num_rows = 0;
+  unsigned int num_cols = 0;
+
+  char *line = NULL;
+  size_t len = 0;
+  ssize_t read;
+
+  while ((read = getline(&line, &len, f)) != -1) {
+    if (line[read - 1] == '\n') {
+      line[read - 1] = '\0';
+    }
+    if (num_rows == 0) {
+      num_cols = (unsigned int)strlen(line);
+    }
+    lines = realloc(lines, (num_rows + 1) * sizeof(char *));
+    lines[num_rows] = malloc((num_cols + 1) * sizeof(char));
+    strcpy(lines[num_rows], line);
+    num_rows++;
+  }
+  free(line);
+  fclose(f);
+
+  game_state_t *state = malloc(sizeof(game_state_t));
+  state->num_rows = num_rows;
+  state->snakes = 0;
+  state->board = malloc(num_rows * sizeof(char *));
+  for (unsigned int i = 0; i < num_rows; i++){
+     state->board[i] = malloc((num_cols + 1) * sizeof(char));
+     strcpy(state->board[i],lines[i]);
+     free(lines[i]);
+  }
+  free(lines);
+  state->snakes = NULL;
+  return state;
+
 }
 
 
