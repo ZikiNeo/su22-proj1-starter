@@ -1,3 +1,4 @@
+#define _GNU_SOURCE
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -52,6 +53,7 @@ game_state_t* create_default_state() {
         board[i][j] = ' ';
       }
     }
+    board[i][BOARD_COLS] = '\0';
   }
 
   board[2][2] = 'd';
@@ -408,9 +410,9 @@ game_state_t* load_board(char* filename) {
     if (line[read - 1] == '\n') {
       line[read - 1] = '\0';
     }
-    if (num_rows == 0) {
-      num_cols = (unsigned int)strlen(line);
-    }
+   
+    num_cols = (unsigned int)strlen(line);
+  
     lines = realloc(lines, (num_rows + 1) * sizeof(char *));
     lines[num_rows] = malloc((num_cols + 1) * sizeof(char));
     strcpy(lines[num_rows], line);
@@ -424,6 +426,7 @@ game_state_t* load_board(char* filename) {
   state->snakes = 0;
   state->board = malloc(num_rows * sizeof(char *));
   for (unsigned int i = 0; i < num_rows; i++){
+     num_cols = (unsigned int )strlen(lines[i]);
      state->board[i] = malloc((num_cols + 1) * sizeof(char));
      strcpy(state->board[i],lines[i]);
      free(lines[i]);
@@ -470,16 +473,17 @@ game_state_t* initialize_snakes(game_state_t* state) {
   if (state == NULL || state->board == NULL)
     return state;
   unsigned int num_cols = (unsigned int)strlen(state->board[0]);
-  printf("%d",num_cols);
+  // printf("%d",num_cols);
   unsigned int snake_num = 0;
 
-  for (unsigned int i = 0; i < state->num_rows; i++)
+  for (unsigned int i = 0; i < state->num_rows; i++){
+     num_cols = (unsigned int)strlen(state->board[i]);
     for (unsigned int j = 0; j < num_cols; j ++) {
       if (is_tail(state->board[i][j])) {
         snake_num++;
       }
     }
-
+  }
   if (snake_num == 0) {
     state->snakes = NULL;
     state->num_snakes = 0;
