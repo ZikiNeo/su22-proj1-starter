@@ -198,6 +198,99 @@ bool test_is_head() {
 
 bool test_is_snake() {
   // TODO: Implement this function.
+   char testcase_1 = 'w';
+  bool output_1 = is_tail(testcase_1);
+  if (!assert_true("output_1", output_1))
+  {
+    return false;
+  }
+
+  char testcase_2 = 'a';
+  bool output_2 = is_tail(testcase_2);
+  if (!assert_true("output_2", output_2))
+  {
+    return false;
+  }
+
+  char testcase_3 = 's';
+  bool output_3 = is_tail(testcase_3);
+  if (!assert_true("output_3", output_3))
+  {
+    return false;
+  }
+
+  char testcase_4 = 'd';
+  bool output_4 = is_tail(testcase_4);
+  if (!assert_true("output_4", output_4))
+  {
+    return false;
+  }
+
+  
+
+   char testcase_5 = 'W';
+  bool output_5 = is_head(testcase_5);
+  if (!assert_true("output_5", output_5))
+  {
+    return false;
+  }
+
+  char testcase_6 = 'A';
+  bool output_6 = is_head(testcase_6);
+  if (!assert_true("output_6", output_6))
+  {
+    return false;
+  }
+
+  char testcase_7 = 'S';
+  bool output_7 = is_head(testcase_7);
+  if (!assert_true("output_7", output_7))
+  {
+    return false;
+  }
+
+  char testcase_8 = 'D';
+  bool output_8 = is_head(testcase_8);
+  if (!assert_true("output_8", output_8))
+  {
+    return false;
+  }
+
+    char testcase_9 = '^';
+  bool output_9 = is_head(testcase_9);
+  if (!assert_true("output_9", output_9))
+  {
+    return false;
+  }
+
+  char testcase_10 = '<';
+  bool output_10 = is_head(testcase_10);
+  if (!assert_true("output_6", output_10))
+  {
+    return false;
+  }
+
+  char testcase_11 = '>';
+  bool output_11 = is_head(testcase_11);
+  if (!assert_true("output_11", output_11))
+  {
+    return false;
+  }
+
+  char testcase_12 = 'v';
+  bool output_12 = is_head(testcase_12);
+  if (!assert_true("output_12", output_12))
+  {
+    return false;
+  }
+ 
+  char testcase_13 = 'x';
+  bool output_13 = is_head(testcase_13);
+  if (!assert_true("output_13", output_13))
+  {
+    return false;
+  }
+
   return true;
 }
 
