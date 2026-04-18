@@ -467,5 +467,42 @@ static void find_head(game_state_t* state, unsigned int snum) {
 /* Task 6.2 */
 game_state_t* initialize_snakes(game_state_t* state) {
   // TODO: Implement this function.
-  return NULL;
+  if (state == NULL || state->board == NULL)
+    return state;
+   unsigned int num_cols = (unsigned int)strlen(state->board[0]);
+  unsigned int snake_num = 0;
+
+  for (unsigned int i = 0; i < state->num_rows; i++)
+    for (unsigned int j = 0; j < num_cols; j ++) {
+      if (is_tail(state->board[i][j])) {
+        snake_num++;
+      }
+    }
+
+  if (snake_num == 0) {
+    state->snakes = NULL;
+    state->num_snakes = 0;
+    return state;
+  }
+
+
+  state->snakes = malloc(snake_num * sizeof(snake_t));
+  state->num_snakes = snake_num;
+
+  int count = 0;
+  for (unsigned int i = 0; i < state->num_rows; i++)
+    for (unsigned int j = 0; j < num_cols; j++)
+      {
+        if(is_tail(state->board[i][j])){
+          snake_t *snake = &state->snakes[count];
+          snake->tail_x = j;
+          snake->tail_y = i;
+          snake->live = true;
+          count++;
+        }
+      }
+  for (unsigned int i = 0; i < state->num_snakes; i++) {
+    find_head(state, i);
+  }
+  return state;
 }
