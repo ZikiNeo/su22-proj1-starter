@@ -436,7 +436,55 @@ bool test_get_next_x() {
 
 bool test_get_next_y() {
   // TODO: Implement this function.
-  return false;
+  char testcase_1 = '^';
+  unsigned int  test_output_1 = 0;
+  test_output_1 = get_next_x( test_output_1, testcase_1);
+  if (!assert_true("test_output_1", test_output_1 == -1))
+  {
+    return false;
+  }
+
+  char testcase_2 = 'w';
+   unsigned int  test_output_2 = 0;
+  test_output_2 = get_next_x( test_output_2, testcase_2);
+  if (!assert_true("test_output_2", test_output_2 == -1))
+  {
+    return false;
+  }
+
+
+  char testcase_3 = 'W';
+  unsigned int  test_output_3 = 0;
+  test_output_3 = get_next_x(test_output_3, testcase_3);
+  if (!assert_true("test_output_3", test_output_3 == -1))
+  {
+    return false;
+  }
+
+  char testcase_4 = 'v';
+  unsigned int  test_output_4 = 0;
+  test_output_4 = get_next_x(test_output_4, testcase_4);
+  if (!assert_true("test_output_4", test_output_4 == 1))
+  {
+    return false;
+  }
+
+  char testcase_5 = 's';
+  unsigned int  test_output_5 = 0;
+  test_output_5 = get_next_x(test_output_5, testcase_5);
+  if (!assert_true("test_output_5", test_output_5 == 1))
+  {
+    return false;
+  }
+  char testcase_6 = 'S';
+  unsigned int  test_output_6 = 0;
+  test_output_6 = get_next_x(test_output_6, testcase_6);
+  if (!assert_true("test_output_6", test_output_6 == 1))
+  {
+    return false;
+  }
+  
+  return true;;
 }
 
 bool test_customs() {
