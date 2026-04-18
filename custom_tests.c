@@ -296,28 +296,28 @@ bool test_is_snake() {
 
 bool test_body_to_tail() {
   // TODO: Implement this function.
-  char testcase_1 = '^';
+  char testcase_1 = 'w';
   char output_1 = body_to_tail(testcase_1);
   if (!assert_true("output_1", testcase_1 == output_1 ))
   {
     return false;
   }
 
-  char testcase_2 = '<';
+  char testcase_2 = 'a';
   char output_2 = body_to_tail(testcase_2);
   if (!assert_true("output_2", testcase_2 == output_2 ))
   {
     return false;
   }
 
-  char testcase_3 = '>';
+  char testcase_3 = 's';
   char output_3 = body_to_tail(testcase_3);
   if (!assert_true("output_3", testcase_3 == output_3))
   {
     return false;
   }
 
-  char testcase_4 = 'v';
+  char testcase_4 = 'd';
   char output_4 = body_to_tail(testcase_4);
   if (!assert_true("output_4", testcase_4 == output_4))
   {
