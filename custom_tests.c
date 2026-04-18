@@ -134,7 +134,7 @@ bool test_is_tail() {
 
   char testcase_5 = 'q';
   bool output_5 = is_vowel(testcase_5);
-  if (!assert_true("output_5", output_5))
+  if (!assert_false("output_5", output_5))
   {
     return false;
   }
