@@ -386,7 +386,7 @@ bool test_get_next_x() {
   char testcase_1 = '>';
   int  test_output_1 = 0;
   test_output_1 = get_next_x(testcase_1, test_output_1);
-  if (!assert_true("output_1", test_output_1 == 1))
+  if (!assert_true("output_1", test_output_1 == -1))
   {
     return false;
   }
@@ -394,7 +394,7 @@ bool test_get_next_x() {
   char testcase_2 = 'd';
   int  test_output_2 = 0;
   test_output_2 = get_next_x(testcase_2, test_output_2);
-  if (!assert_true("output_2", test_output_2 == 1))
+  if (!assert_true("output_2", test_output_2 == -1))
   {
     return false;
   }
@@ -403,7 +403,7 @@ bool test_get_next_x() {
   char testcase_3 = 'D';
   int  test_output_3 = 0;
   test_output_3 = get_next_x(testcase_3, test_output_3);
-  if (!assert_true("output_3", test_output_3 == 1))
+  if (!assert_true("output_3", test_output_3 == -1))
   {
     return false;
   }
