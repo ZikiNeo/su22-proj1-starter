@@ -445,7 +445,22 @@ game_state_t* load_board(char* filename) {
 */
 static void find_head(game_state_t* state, unsigned int snum) {
   // TODO: Implement this function.
-  return;
+  snake_t * snake = &state->snakes[snum];
+  unsigned int x = snake->tail_x;
+  unsigned int y = snake->tail_y;
+
+  char c = get_board_at(state, x, y);
+
+  while(!is_head(c)) {
+    unsigned int next_x = get_next_x(x, c);
+    unsigned int next_y = get_next_y(y, c);
+    x = next_x;
+    y = next_y;
+    c = get_board_at(state, x, y);
+  }
+
+    snake->head_x = x;
+    snake->head_y = y;
 }
 
 
