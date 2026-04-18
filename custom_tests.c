@@ -384,7 +384,7 @@ bool test_get_next_x() {
   // TODO: Implement this function.
 
   char testcase_1 = '>';
-  int  test_output_1 = 0;
+  unsigned int  test_output_1 = 0;
   test_output_1 = get_next_x( test_output_1, testcase_1);
   if (!assert_true("test_output_1", test_output_1 == 1))
   {
