@@ -382,7 +382,56 @@ bool test_head_to_body() {
 
 bool test_get_next_x() {
   // TODO: Implement this function.
-  return false;
+
+  char testcase_1 = '>';
+  int  output_1 = 0;
+  output_1 = get_next_x(testcase_1, output_1);
+  if (!assert_true("output_1", output_1 == 1))
+  {
+    return false;
+  }
+
+  char testcase_2 = 'd';
+  int  output_2 = 0;
+  output_2 = get_next_x(testcase_2, output_2);
+  if (!assert_true("output_2", output_2 == 1))
+  {
+    return false;
+  }
+
+
+  char testcase_3 = 'D';
+  int  output_3 = 0;
+  output_3 = get_next_x(testcase_3, output_3);
+  if (!assert_true("output_3", output_3 == 1))
+  {
+    return false;
+  }
+
+  char testcase_4 = '<';
+  int  output_4 = 0;
+  output_4 = get_next_x(testcase_4, output_4);
+  if (!assert_true("output_4", output_4 == -1))
+  {
+    return false;
+  }
+
+  char testcase_5 = 'a';
+  int  output_5 = 0;
+  output_5 = get_next_x(testcase_5, output_5);
+  if (!assert_true("output_5", output_5 == -1))
+  {
+    return false;
+  }
+  char testcase_6 = 'A';
+  int  output_6 = 0;
+  output_6 = get_next_x(testcase_6, output_6);
+  if (!assert_true("output_6", output_6 == -1))
+  {
+    return false;
+  }
+  
+  return true;
 }
 
 bool test_get_next_y() {
