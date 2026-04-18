@@ -323,6 +323,13 @@ bool test_body_to_tail() {
   {
     return false;
   }
+
+  char testcase_5 = '?';
+  char output_5 = body_to_tail(testcase_5);
+  if (!assert_false("output_5", testcase_5 == output_5))
+  {
+    return false;
+  }
   
   return true;
 }
