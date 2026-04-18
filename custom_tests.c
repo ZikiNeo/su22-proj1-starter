@@ -310,14 +310,14 @@ bool test_body_to_tail() {
     return false;
   }
 
-  char testcase_3 = '>';
+  char testcase_3 = 'v';
   char output_3 = body_to_tail(testcase_3);
   if (!assert_true("output_3", 's'== output_3))
   {
     return false;
   }
 
-  char testcase_4 = 'v';
+  char testcase_4 = '>';
   char output_4 = body_to_tail(testcase_4);
   if (!assert_true("output_4", 'd' == output_4))
   {
