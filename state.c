@@ -33,6 +33,10 @@ game_state_t* create_default_state() {
   char **board = malloc(sizeof(char *) * BOARD_ROWS);
   
   if (!board)
+  {
+    free(board);
+    return NULL;
+  }
     return NULL;
 
   for (int i = 0; i < BOARD_ROWS; i++) {
@@ -66,6 +70,7 @@ game_state_t* create_default_state() {
   {
     for (int i = 0; i < BOARD_ROWS; i++)
       free(board[i]);
+    free(board);
     return NULL;
   }
 
@@ -76,13 +81,15 @@ game_state_t* create_default_state() {
   state->snakes = malloc(sizeof(snake_t) * state->num_snakes);
 
   if(!state->snakes) {
-    free(state);
     for (int i = 0; i < BOARD_ROWS; i++) {
         free(board[i]);
     }
-      return NULL;
+    free(board);
+    free(state);
+    return NULL;
   }
 
+  // 初始化第一条蛇的数据
   snake_t *snake = &state->snakes[0];
   snake->live = true;
   snake->head_x = 4;
@@ -330,7 +337,7 @@ static void update_tail(game_state_t* state, unsigned int snum) {
 
   set_board_at(state, tail_x, tail_y , ' ');
 
-  unsigned int new_tail_x = tail_x;
+  unsigned int new_tail_x = tail_x; // 初始
   unsigned int new_tail_y = tail_y;
 
   switch (tail_position_char) {
@@ -353,7 +360,7 @@ static void update_tail(game_state_t* state, unsigned int snum) {
   char new_body_position_char = get_board_at(state, new_tail_x, new_tail_y);
 
   char new_tail_char = body_to_tail(new_body_position_char);
-  set_board_at(state, new_tail_x, new_tail_y, new_tail_char);
+  set_board_at(state, new_tail_x, new_tail_y, new_tail_char); // 尾巴更新
 
   snake->tail_x = new_tail_x;
   snake->tail_y = new_tail_y;

@@ -1,5 +1,5 @@
-STUID = ysyx_26030093
-STUNAME = 夏子淇
+STUID = ysyx_0000000001
+STUNAME = 姓名
 
 # DO NOT modify the following code!!!
 TRACER = tracer-ysyx-hackthon
