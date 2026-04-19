@@ -34,7 +34,6 @@ game_state_t* create_default_state() {
   
   if (!board)
   {
-    free(board);
     return NULL;
   }
   for (int i = 0; i < BOARD_ROWS; i++) {
