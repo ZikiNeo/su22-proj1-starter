@@ -480,12 +480,12 @@ game_state_t* initialize_snakes(game_state_t* state) {
   // TODO: Implement this function.
   if (state == NULL || state->board == NULL)
     return state;
-  unsigned int num_cols = (unsigned int)strlen(state->board[0]);
+  // unsigned int num_cols = (unsigned int)strlen(state->board[0]);
   // printf("%d",num_cols);
   unsigned int snake_num = 0;
 
   for (unsigned int i = 0; i < state->num_rows; i++){
-     num_cols = (unsigned int)strlen(state->board[i]);
+     unsigned int  num_cols = (unsigned int)strlen(state->board[i]);
     for (unsigned int j = 0; j < num_cols; j ++) {
       if (is_tail(state->board[i][j])) {
         snake_num++;
@@ -503,17 +503,22 @@ game_state_t* initialize_snakes(game_state_t* state) {
   state->num_snakes = snake_num;
 
   int count = 0;
-  for (unsigned int i = 0; i < state->num_rows; i++)
+
+  for (unsigned int i = 0; i < state->num_rows; i++){
+    unsigned int num_cols = (unsigned int)strlen(state->board[i]);
     for (unsigned int j = 0; j < num_cols; j++)
+    {
+      if (is_tail(state->board[i][j]))
       {
-        if(is_tail(state->board[i][j])){
-          snake_t *snake = &state->snakes[count];
-          snake->tail_x = j;
-          snake->tail_y = i;
-          snake->live = true;
-          count++;
-        }
+        snake_t *snake = &state->snakes[count];
+        snake->tail_x = j;
+        snake->tail_y = i;
+        snake->live = true;
+        count++;
       }
+    }
+  }
+   
   for (unsigned int i = 0; i < state->num_snakes; i++) {
     find_head(state, i);
   }
