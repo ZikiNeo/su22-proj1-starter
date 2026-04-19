@@ -37,8 +37,6 @@ game_state_t* create_default_state() {
     free(board);
     return NULL;
   }
-    return NULL;
-
   for (int i = 0; i < BOARD_ROWS; i++) {
     board[i] = malloc(BOARD_BUF_SIZE);
     if (!board[i]) {
