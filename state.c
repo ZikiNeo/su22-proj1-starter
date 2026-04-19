@@ -478,8 +478,6 @@ game_state_t* initialize_snakes(game_state_t* state) {
   // TODO: Implement this function.
   if (state == NULL || state->board == NULL)
     return state;
-  // unsigned int num_cols = (unsigned int)strlen(state->board[0]);
-  // printf("%d",num_cols);
   unsigned int snake_num = 0;
 
   for (unsigned int i = 0; i < state->num_rows; i++){
